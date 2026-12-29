@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-burgundy-950: #290A10;
+  --color-burgundy-900: #3E1019;
+  --color-burgundy-800: #5E1924;
+  --color-burgundy-700: #752230;
+  --color-burgundy-100: #F4E6E8;
+
+  --color-gold-600: #8D6A26;
+  --color-gold-500: #B48A3B;
+  --color-gold-400: #C8A252;
+  --color-gold-300: #DCBC76;
+  --color-gold-100: #F5EBD6;
+
+  --color-charcoal-950: #0E0D0C;
+  --color-charcoal-900: #151413;
+  --color-charcoal-800: #22201E;
+  --color-charcoal-700: #35312E;
+  --color-charcoal-500: #665F58;
+
+  --color-ivory-50: #FCF9F4;
+  --color-ivory-100: #F7F2EA;
+  --color-ivory-200: #EDE4D5;
+  --color-ivory-300: #DDD0BC;
+
+  --color-veg-700: #264A32;
+  --color-veg-600: #2E5A3C;
+  --color-veg-100: #E5EFE8;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle scrollbar hiding for horizontal category rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Refined entrance keyframes (compositor-only) */
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes subtleZoom {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.animate-fade-rise {
+  animation: fadeRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-rise-delay-1 {
+  animation: fadeRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+}
+
+.animate-fade-rise-delay-2 {
+  animation: fadeRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+}
+
+.animate-fade-rise-delay-3 {
+  animation: fadeRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.36s both;
+}
+
+.animate-hero-zoom {
+  animation: subtleZoom 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Subtle hairline ornament dividers */
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(200, 162, 82, 0.65),
+    transparent
+  );
+}

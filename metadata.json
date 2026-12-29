@@ -1,0 +1,6 @@
+{
+  "name": "Flavorful Fusion – Pure Veg Restaurant",
+  "description": "Premium pure vegetarian restaurant in Hiranandani Estate, Thane, Maharashtra. Led by Mr. Varun Shetty with 15 years in the food business. Explore our menu, view our dining spaces, and reserve a table on WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
